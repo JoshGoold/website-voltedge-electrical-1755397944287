@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VoltEdge Electrical: Licensed electrical contractors in Barrie, Ontario, specializing in residential rewiring, commercial installations, smart home integrations, panel upgrades, and EV charger installations in Simcoe County.">
+    <meta name="keywords" content="electrical services Barrie, residential rewiring Simcoe County, commercial electrical installations, smart home integrations Ontario, EV charger installation Barrie, licensed electricians Simcoe County">
+    <title>VoltEdge Electrical - Licensed Electrical Contractors in Barrie, Ontario</title>
+    <style>
+        :root {
+            --primary-color: #003366; /* Dark blue for trust */
+            --accent-color: #FFD700; /* Yellow for energy */
+            --secondary-color: #F0F4F8; /* Light gray for backgrounds */
+            --text-color: #333333;
+            --white: #FFFFFF;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            padding: 15px 20px;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        header ul {
+            display: flex;
+            list-style: none;
+        }
+        header ul li {
+            margin-left: 20px;
+        }
+        header ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        header ul li a:hover {
+            color: var(--accent-color);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: var(--white);
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .banner {
+            background-color: var(--secondary-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 20px;
+            animation: fadeIn 1s ease;
+        }
+        .banner-content {
+            flex: 1;
+            padding-right: 20px;
+        }
+        .banner-content h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .banner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .lead-form {
+            flex: 1;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .lead-form:hover {
+            transform: translateY(-5px);
+        }
+        .lead-form h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .lead-form input, .lead-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: border 0.3s ease;
+        }
+        .lead-form input:focus, .lead-form textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        .lead-form button {
+            width: 100%;
+            padding: 10px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .lead-form button:hover {
+            background: #FFC700;
+        }
+        .about, .why-choose, .services, .reviews {
+            background: var(--secondary-color);
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+        }
+        .why-choose ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .why-choose li {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .why-choose li:hover {
+            transform: translateY(-5px);
+        }
+        .services .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .service-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        .reviews .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .review-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        footer .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        footer .footer-form {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            header ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                padding: 20px;
+            }
+            header ul.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .banner {
+                flex-direction: column;
+            }
+            .banner-content {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">VoltEdge Electrical</div>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Powering Your World with Safety and Innovation</h1>
+            <p>VoltEdge Electrical: Expert residential rewiring, commercial installations, and smart home integrations in Barrie and Simcoe County.</p>
+            <p>Get a free quote today for reliable electrical services!</p>
+        </div>
+        <form class="lead-form">
+            <h2>Request a Free Consultation</h2>
+            <input type="text" placeholder="Your Name" required aria-label="Name">
+            <input type="email" placeholder="Your Email" required aria-label="Email">
+            <input type="tel" placeholder="Your Phone" required aria-label="Phone">
+            <textarea placeholder="Describe Your Project" rows="4" required aria-label="Project Description"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>VoltEdge Electrical is a licensed electrical contracting firm specializing in residential rewiring, commercial installations, and smart home integrations. Serving Simcoe County and surrounding areas from our base in Barrie, Ontario, Canada, VoltEdge combines safety, innovation, and efficiency to power homes and businesses with confidence. Our certified electricians deliver seamless service—from panel upgrades to EV charger installations—with a focus on reliability and future-ready solutions.</p>
+    </section>
+
+    <section id="why-choose" class="why-choose">
+        <h2>Why Choose Us</h2>
+        <ul>
+            <li><strong>Licensed Experts:</strong> Certified electricians ensuring top safety standards in Simcoe County.</li>
+            <li><strong>Innovative Solutions:</strong> Smart home integrations and EV charger installations for modern needs.</li>
+            <li><strong>Reliable Service:</strong> From residential rewiring to commercial projects, we deliver on time.</li>
+            <li><strong>Local Focus:</strong> Proudly serving Barrie and surrounding areas with personalized care.</li>
+            <li><strong>Future-Ready:</strong> Efficient, sustainable electrical solutions for homes and businesses.</li>
+        </ul>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-item">
+                <h3>Residential Rewiring</h3>
+                <p>Safe and efficient rewiring for homes in Simcoe County, ensuring compliance and reliability.</p>
+            </div>
+            <div class="service-item">
+                <h3>Commercial Installations</h3>
+                <p>Professional electrical setups for businesses in Barrie, optimized for performance.</p>
+            </div>
+            <div class="service-item">
+                <h3>Smart Home Integrations</h3>
+                <p>Seamless integration of smart devices for modern, efficient living.</p>
+            </div>
+            <div class="service-item">
+                <h3>Panel Upgrades</h3>
+                <p>Upgrade your electrical panel for better capacity and safety.</p>
+            </div>
+            <div class="service-item">
+                <h3>EV Charger Installations</h3>
+                <p>Expert installation of electric vehicle chargers in residential and commercial spaces.</p>
+            </div>
+        </div>
+        <form class="lead-form" style="margin-top: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h2>Get a Service Quote</h2>
+            <input type="text" placeholder="Your Name" required aria-label="Name">
+            <input type="email" placeholder="Your Email" required aria-label="Email">
+            <textarea placeholder="Service Needed" rows="4" required aria-label="Service Description"></textarea>
+            <button type="submit">Request Quote</button>
+        </form>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <h2>Client Reviews</h2>
+        <div class="review-grid">
+            <div class="review-item">
+                <p>"VoltEdge transformed our home with smart integrations. Highly recommend for electrical services in Barrie!" - John D.</p>
+            </div>
+            <div class="review-item">
+                <p>"Professional and efficient commercial installation. Best electricians in Simcoe County." - Sarah K.</p>
+            </div>
+            <div class="review-item">
+                <p>"Quick EV charger setup. Reliable and innovative team!" - Mike T.</p>
+            </div>
+            <div class="review-item">
+                <p>"Excellent residential rewiring. Safe and future-proof solutions." - Emily R.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <p>VoltEdge Electrical - Barrie, Ontario, Canada</p>
+                <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+            </div>
+            <form class="footer-form lead-form">
+                <h2>Contact Us</h2>
+                <input type="text" placeholder="Your Name" required aria-label="Name">
+                <input type="email" placeholder="Your Email" required aria-label="Email">
+                <textarea placeholder="Your Message" rows="4" required aria-label="Message"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        <p>&copy; 2023 VoltEdge Electrical. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('header ul');
+
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                if (navUl.classList.contains('active')) {
+                    navUl.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Form submitted successfully!');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
